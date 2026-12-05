@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MMO3D — download</title>
+  <meta name="description" content="Baixe o launcher do MMO3D. Ele instala o jogo e mantém tudo atualizado.">
+  <style>
+    :root {
+      --bg: #1c1916; --panel: #2b2621; --text: #e8decc; --muted: #9a8f7e; --accent: #b0803e; --accent-dark: #8a6230;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 32px 16px;
+      background: radial-gradient(circle at 50% 0%, #2f2924 0%, var(--bg) 60%);
+      color: var(--text); font: 16px/1.6 "Segoe UI", system-ui, sans-serif;
+    }
+    main { width: min(640px, 100%); }
+    h1 { font: 700 56px/1 Georgia, "Times New Roman", serif; color: var(--accent); margin: 0 0 8px; letter-spacing: 1px; }
+    .tagline { color: var(--muted); margin: 0 0 32px; }
+    .card { background: var(--panel); border: 1px solid #3d362f; border-radius: 10px; padding: 28px; }
+    .download {
+      display: inline-block; background: var(--accent); color: var(--bg); text-decoration: none; font-weight: 700;
+      padding: 14px 28px; border-radius: 8px; font-size: 18px;
+    }
+    .download:hover, .download:focus-visible { background: var(--accent-dark); color: var(--text); }
+    .meta { color: var(--muted); font-size: 14px; margin-top: 12px; }
+    h2 { font: 700 20px Georgia, serif; margin: 28px 0 8px; }
+    #notes { white-space: pre-wrap; margin: 0; color: var(--text); }
+    ol { padding-left: 20px; margin: 8px 0 0; }
+    footer { color: var(--muted); font-size: 13px; margin-top: 24px; text-align: center; }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>MMO3D</h1>
+    <p class="tagline">RPG medieval cooperativo. Explore, colete, forje e enfrente o clima.</p>
+
+    <section class="card">
+      <a class="download" href="https://github.com/caioalves47/MMO3D-releases/releases/latest/download/MMO3DLauncher.exe">Baixar para Windows</a>
+      <div class="meta" id="meta">Windows 10/11 64 bits</div>
+
+      <h2>Como instalar</h2>
+      <ol>
+        <li>Baixe e abra o <strong>MMO3DLauncher.exe</strong>.</li>
+        <li>Se o Windows mostrar "O Windows protegeu o computador", clique em <em>Mais informações → Executar assim mesmo</em> (o launcher ainda não tem assinatura digital).</li>
+        <li>O launcher baixa o jogo, confere o arquivo e o mantém sempre atualizado. Depois é só clicar em <strong>Jogar</strong>.</li>
+      </ol>
+
+      <h2>Novidades</h2>
+      <p id="notes">Carregando...</p>
+    </section>
+
+    <footer>
+      <a href="https://github.com/caioalves47/MMO3D-releases/releases">Todas as versões</a>
+    </footer>
+  </main>
+
+  <script>
+    // A API pública do GitHub aceita chamadas do navegador. Se falhar, o botão continua funcionando.
+    fetch("https://api.github.com/repos/caioalves47/MMO3D-releases/releases/latest")
+      .then(r => r.ok ? r.json() : Promise.reject(r.status))
+      .then(release => {
+        const date = new Date(release.published_at).toLocaleDateString("pt-BR");
+        document.getElementById("meta").textContent = `Versão ${release.tag_name.replace(/^v/, "")} · ${date} · Windows 10/11 64 bits`;
+        document.getElementById("notes").textContent = release.body || "Sem notas nesta versão.";
+      })
+      .catch(() => {
+        document.getElementById("notes").textContent = "Nenhuma versão publicada ainda.";
+      });
+  </script>
+</body>
+</html>
