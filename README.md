@@ -1,8 +1,12 @@
-﻿# MMO3D — downloads
+# MMO3D — site (download e conta)
 
-Versões publicadas do cliente do MMO3D. O código-fonte é privado; aqui ficam só os builds.
+Página estática: baixar o launcher e criar/entrar na conta.
 
-- **Baixe o launcher** em [Releases](../../releases/latest) (`MMO3DLauncher.exe`). Ele instala o jogo, mantém tudo atualizado e abre o jogo.
-- Página de download: GitHub Pages deste repositório.
+## Download
+- Botão aponta para `MMO3D-releases` (`MMO3DSetup.exe` em `releases/latest`, com o launcher como reserva).
+- Notas da versão vêm da API pública do GitHub.
 
-Os arquivos são gerados automaticamente pelo pipeline de release. Cada versão traz `manifest.json` com a versão, o link do jogo e o sha256.
+## Conta (Supabase)
+- Projeto: [MMO3D](https://supabase.com/dashboard/project/jbxmqzmjhzjfelwzmjtp) (`jbxmqzmjhzjfelwzmjtp`).
+- URL e anon key já estão em [`config.js`](config.js). Nunca coloque a `service_role` no site.
+- Se o Auth exigir confirmação de e-mail, desative em Authentication → Providers → Email enquanto testa, ou confirme o e-mail.
